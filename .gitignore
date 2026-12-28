@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
+
+# Local FModel / exported game-asset workspace (not part of the website)
+fmodel/

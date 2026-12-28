@@ -5,6 +5,10 @@ export interface Project {
   techStack: string[];
   status: 'ACTIVE' | 'IN PROGRESS' | 'COMPLETED' | 'ARCHIVED';
   link?: string;
+  /** Walkthrough / demo clip opened from the dossier. */
+  videoUrl?: string;
+  /** Looping ocean clip shown inside the wanted-poster portrait. */
+  oceanUrl?: string;
 }
 
 export interface GameItem {
@@ -19,6 +23,10 @@ export interface GameItem {
 
 export interface Track {
   id: string;
+  /** Tone Dial scene label, e.g. CALM SEAS. */
+  preset?: string;
+  /** Short mood line printed under the preset on the dial. */
+  mood?: string;
   title: string;
   artist: string;
   album: string;
@@ -42,15 +50,11 @@ export interface Connection {
 
 export const PROFILE_DATA = {
   system: {
-    currentArc: "ARC I: DIGITAL ECLIPSE",
     dateDisplay: "09.14 / MON",
-    timeDisplay: "23:45",
-    level: 20,
-    xpCurrent: 8400,
-    xpMax: 10000
+    level: 20
   },
   profile: {
-    name: "Vexilen",
+    name: "Ray/Rayaan",
     role: "Student / Part-Time Programmer",
     studying: "Computer Science Engineering with Artificial Intelligence",
     interests: ["Retro Tech", "Reverse Engineering", "Game Interface Design"],
@@ -76,22 +80,23 @@ export const PROFILE_DATA = {
   projects: [
     {
       id: "p1",
-      name: "Persona 3 Reload Themed About Me Webpage",
-      description: "High-performance interface system inspired by modern JRPG HUD design, liquid particle canvas systems, and dark aesthetic visuals.",
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      name: "One Piece Themed About Me Webpage",
       status: "ACTIVE",
-      link: "https://github.com/vexilen-01"
+      description: "A One Piece inspired personal interface — manga-ink HUD panels on parchment, an animated Grand Line sea, a wanted-poster project frame and a working Tone Dial sea-shanty player.",
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      link: "https://github.com/vexilen-01/grand-line-log",
+      oceanUrl: "/onepiece-ocean.mp4"
     }
   ] as Project[],
  games: [
     {
       id: "g1",
-      title: "Persona 3 Reload",
-      genre: "JRPG / Adventure / Strategy",
+      title: "One Piece: Pirate Warriors 4",
+      genre: "Musou / Action-Adventure",
       platform: "PC / Console",
-      rating: "10 / 10",
-      iconUrl: "/p3r.jpg",
-      personalNote: "The primary design inspiration for this entire visual interface. Flawless UI presentation, visual density, and soundtrack composition."
+      rating: "9 / 10",
+      iconUrl: "/op-pirate-warriors.svg",
+      personalNote: "Grand Line chaos at full speed — the crew roster, the islands, the wanted-poster energy. The reason this page ended up looking like a bounty notice."
     },
     {
       id: "g2",
@@ -125,45 +130,39 @@ export const PROFILE_DATA = {
     playlist: [
       {
         id: "m1",
-        title: "Color Your Night",
-        artist: "Lotus Juice, Azumi Takahashi",
-        album: "Persona 3 Reload Original Soundtrack",
-        coverUrl: "/p3r.jpg",
-        audioUrl: "/bg-music-1.mp3"
+        preset: "CALM SEAS",
+        mood: "Drifting between islands",
+        title: "Seven Seas",
+        artist: "Alexander Nakarada",
+        album: "Grand Line Tone Dial",
+        coverUrl: "/favicon.svg",
+        audioUrl: "/audio/sea-calm.mp3"
       },
       {
         id: "m2",
-        title: "Full Moon Full Life",
-        artist: "Azumi Takahashi, Lotus Juice",
-        album: "Persona 3 Reload Original Soundtrack",
-        coverUrl: "/p3r.jpg",
-        audioUrl: "/bg-music-2.mp3"
+        preset: "ROUGH SEAS",
+        mood: "Storm off the bow",
+        title: "Pirates Of The Quarantine",
+        artist: "Alexander Nakarada",
+        album: "Grand Line Tone Dial",
+        coverUrl: "/favicon.svg",
+        audioUrl: "/audio/sea-rough.mp3"
       },
       {
         id: "m3",
-        title: "Mass Destruction (-Reload-)",
-        artist: "Lotus Juice, Azumi Takahashi",
-        album: "Persona 3 Reload Original Soundtrack",
-        coverUrl: "/p3r.jpg",
-        audioUrl: "/bg-music-3.mp3"
-      },
-      {
-        id: "m4",
-        title: "It's Going Down Now",
-        artist: "Lotus Juice, Azumi Takahashi",
-        album: "Persona 3 Reload Original Soundtrack",
-        coverUrl: "/p3r.jpg",
-        audioUrl: "/bg-music-4.mp3"
-      },
-      {
-        id: "m5",
-        title: "When The Moon's Reaching Out Stars (-Reload-)",
-        artist: "Azumi Takahashi, Lotus Juice",
-        album: "Persona 3 Reload Original Soundtrack",
-        coverUrl: "/p3r.jpg",
-        audioUrl: "/bg-music-5.mp3"
+        preset: "NIGHT WATCH",
+        mood: "Lantern light in the tavern",
+        title: "Tavern Loop One",
+        artist: "Alexander Nakarada",
+        album: "Grand Line Tone Dial",
+        coverUrl: "/favicon.svg",
+        audioUrl: "/audio/sea-night.mp3"
       }
     ] as Track[],
+    credit: {
+      short: "Music: Alexander Nakarada \u00b7 CC BY 4.0",
+      full: "Seven Seas, Pirates Of The Quarantine & Tavern Loop One by Alexander Nakarada (CreatorChords) \u2014 https://creatorchords.com. Royalty Free Music via https://www.free-stock-music.com. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) \u2014 https://creativecommons.org/licenses/by/4.0/"
+    },
     favorites: [
       { name: "Joji", coverUrl: "/joji.jpg" },
       { name: "aespa", coverUrl: "/aespa.jpg" },
@@ -234,5 +233,17 @@ export const PROFILE_DATA = {
     instagram: "https://www.instagram.com/vexilen_/",
     reddit: "https://www.reddit.com/user/Swimming-Round-1963/",
     email: "rayaan.ben10@gmail.com"
+  },
+  loveOfMyLife: {
+    /** Flip to false once you paste your own letter. */
+    draft: true,
+    addressedTo: "My love",
+    letter: [
+      "Some things don't need a map. Whatever sea I end up on, I know exactly which direction home is — it is wherever you are.",
+      "You make the ordinary parts of a day feel like an adventure worth writing down. Even the quiet ones. Especially the quiet ones.",
+      "So here is the only entry in this log that really matters: of everything I have found on the Grand Line, you are the treasure I am keeping."
+    ],
+    signOff: "Yours, always \u2014",
+    signature: "Rayaan"
   }
 };

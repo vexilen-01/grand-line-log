@@ -1,12 +1,203 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700;800&display=swap');
+@layer base {
+  :root {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.24'/%3E%3C/svg%3E");
+    --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E");
+  }
 
-body {
-  margin: 0;
-  background-color: #050b14;
-  color: #ffffff;
-  overflow: hidden;
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #071a2f;
+    color: #efe3c6;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #c1121f;
+    color: #f7eedb;
+  }
+
+  :focus-visible {
+    outline: 3px solid #e7b33c;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* ---------- PARCHMENT ---------- */
+  .parchment {
+    background-color: #efe3c6;
+    background-image:
+      var(--grain-soft),
+      radial-gradient(120% 90% at 10% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+      radial-gradient(90% 80% at 95% 100%, rgba(184, 153, 104, 0.4), rgba(184, 153, 104, 0) 60%),
+      linear-gradient(160deg, #f7eedb 0%, #efe3c6 45%, #e2d0ae 100%);
+    background-size: 180px 180px, auto, auto, auto;
+    background-blend-mode: multiply, normal, normal, normal;
+  }
+
+  .parchment-crimson {
+    background-color: #c1121f;
+    background-image:
+      var(--grain-soft),
+      radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 60%),
+      linear-gradient(160deg, #e63946 0%, #c1121f 50%, #8d0e17 100%);
+    background-size: 180px 180px, auto, auto;
+    background-blend-mode: multiply, normal, normal;
+  }
+
+  .paper-sheet {
+    background-color: #efe3c6;
+    background-image:
+      var(--grain-soft),
+      repeating-linear-gradient(0deg, rgba(184, 153, 104, 0.12) 0px, rgba(184, 153, 104, 0.12) 1px, transparent 1px, transparent 28px);
+    background-size: 180px 180px, auto;
+  }
+
+  /* ---------- TEXTURE OVERLAYS ---------- */
+  .grain-overlay {
+    background-image: var(--grain);
+    background-size: 180px 180px;
+    mix-blend-mode: soft-light;
+    opacity: 0.7;
+  }
+
+  .halftone {
+    background-image: radial-gradient(rgba(20, 16, 12, 0.55) 1px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+
+  .halftone-light {
+    background-image: radial-gradient(rgba(239, 227, 198, 0.5) 1px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+
+  .speed-burst {
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(20, 16, 12, 0.35) 0deg 1.4deg,
+      transparent 1.4deg 6.5deg
+    );
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 32%, #000 78%);
+    mask-image: radial-gradient(circle at 50% 50%, transparent 32%, #000 78%);
+  }
+
+  .rule-lines {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(239, 227, 198, 0.35) 0px,
+      rgba(239, 227, 198, 0.35) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  }
+
+  /* ---------- INK & STAMPS ---------- */
+  .ink-frame {
+    border: 2px solid #14100c;
+    box-shadow: 4px 4px 0 #14100c;
+  }
+
+  .torn-bottom {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 6px),
+      92% 100%,
+      84% calc(100% - 7px),
+      74% 100%,
+      63% calc(100% - 4px),
+      52% 100%,
+      41% calc(100% - 8px),
+      30% 100%,
+      20% calc(100% - 5px),
+      10% 100%,
+      0 calc(100% - 7px)
+    );
+  }
+
+  .stamp {
+    color: #8d0e17;
+    border: 2px solid #c1121f;
+    background-color: rgba(193, 18, 31, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(193, 18, 31, 0.75);
+    letter-spacing: 0.18em;
+    transform: rotate(-6deg);
+  }
+
+  .wax-seal {
+    background: radial-gradient(circle at 35% 30%, #e63946 0%, #c1121f 45%, #8d0e17 100%);
+    box-shadow:
+      inset 0 0 0 3px rgba(141, 14, 23, 0.55),
+      inset 0 2px 6px rgba(255, 255, 255, 0.3),
+      2px 3px 0 rgba(20, 16, 12, 0.55);
+  }
+
+  /* ---------- TONE DIAL ---------- */
+  .brass {
+    background-image: linear-gradient(150deg, #f5d35a 0%, #e7b33c 38%, #b8892a 72%, #8a6620 100%);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.6),
+      inset 0 -2px 3px rgba(20, 16, 12, 0.35),
+      0 2px 0 rgba(20, 16, 12, 0.45);
+  }
+
+  .speaker-grille {
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(20, 16, 12, 0.55) 1.1px, transparent 1.4px);
+    background-size: 5px 5px;
+  }
+
+  .screen-glass {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 42%);
+  }
+
+  /* ---------- SCROLLBARS ---------- */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-paper {
+    scrollbar-width: thin;
+    scrollbar-color: #b89968 rgba(20, 16, 12, 0.1);
+  }
+
+  .scroll-paper::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .scroll-paper::-webkit-scrollbar-track {
+    background: rgba(20, 16, 12, 0.12);
+  }
+
+  .scroll-paper::-webkit-scrollbar-thumb {
+    background: #b89968;
+    border: 2px solid #efe3c6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
