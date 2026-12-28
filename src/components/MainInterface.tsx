@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { PROFILE_DATA, type Track } from '../data/profile';
 import { OceanBackdrop } from './ui/OceanBackdrop';
 import { JollyRoger } from './ui/JollyRoger';
+import { useDateLabel } from '../hooks/useDateLabel';
 import { AboutPanel } from './panels/AboutPanel';
 import { PersonalityPanel } from './panels/PersonalityPanel';
 import { ProjectsPanel } from './panels/ProjectsPanel';
@@ -32,6 +33,7 @@ interface MainInterfaceProps {
 
 export const MainInterface: React.FC<MainInterfaceProps> = ({ mediaUrls }) => {
   const [activeTab, setActiveTab] = useState('ABOUT ME');
+  const dateLabel = useDateLabel();
   // Music starts paused; the Tone Dial is opt-in.
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
@@ -140,7 +142,7 @@ export const MainInterface: React.FC<MainInterfaceProps> = ({ mediaUrls }) => {
             </div>
             <div className="flex items-center gap-1.5">
               <span>DATE</span>
-              <span className="text-paper-light">{PROFILE_DATA.system.dateDisplay}</span>
+              <span className="text-paper-light">{dateLabel}</span>
             </div>
           </div>
         </div>

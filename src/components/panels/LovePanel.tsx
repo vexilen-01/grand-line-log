@@ -106,18 +106,6 @@ export const LovePanel: React.FC = () => {
           </footer>
         </article>
       </div>
-
-      {letter.draft && (
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-2 border-dashed border-ink/30 bg-ink/[0.03] px-3 py-2">
-          <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-crimson-dark">
-            Draft
-          </span>
-          <p className="font-mono text-[10px] leading-snug text-ink/60">
-            Placeholder wording — edit <code>profile.ts &rarr; loveOfMyLife.letter</code>, then set{' '}
-            <code>draft: false</code> to hide this note.
-          </p>
-        </div>
-      )}
     </div>
   );
 };

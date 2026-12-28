@@ -50,7 +50,6 @@ export interface Connection {
 
 export const PROFILE_DATA = {
   system: {
-    dateDisplay: "09.14 / MON",
     level: 20
   },
   profile: {
@@ -235,13 +234,11 @@ export const PROFILE_DATA = {
     email: "rayaan.ben10@gmail.com"
   },
   loveOfMyLife: {
-    /** Flip to false once you paste your own letter. */
-    draft: true,
     addressedTo: "My love",
     letter: [
-      "Some things don't need a map. Whatever sea I end up on, I know exactly which direction home is — it is wherever you are.",
-      "You make the ordinary parts of a day feel like an adventure worth writing down. Even the quiet ones. Especially the quiet ones.",
-      "So here is the only entry in this log that really matters: of everything I have found on the Grand Line, you are the treasure I am keeping."
+      "I could try to write down what you mean to me, but I would run out of ink long before I ran out of reasons.",
+      "I love your eyes — the way they soften when you look at me, and how they seem to see straight through every wall I put up. I love your smile, the one that turns the most ordinary moment into something I want to keep. I love your laugh — the real one, the one that fills a room and makes me say ridiculous things just to hear it again. And I love your beauty: not just the way you look, but the way you carry yourself, the softness you show when nobody is watching, the way you make everything around you feel a little warmer.",
+      "But it is not only those things. It is every little detail that makes you, you — your mood, your voice, the way you care, all the parts you probably think go unnoticed. I notice them. I love them. If I had to put it simply: I love you, and I would choose every part of you, over and over again."
     ],
     signOff: "Yours, always \u2014",
     signature: "Rayaan"
