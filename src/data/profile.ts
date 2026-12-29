@@ -100,7 +100,8 @@ export const PROFILE_DATA = {
       bounty: 500000000,
       description: "A benchmark for LLM coding-agent loops that measures the gap between the success a loop claims and the correctness its code actually has. Every task ships a thin visible test suite and a stricter held-out suite — across 220 runs, both models claimed success every time, yet 8 claims were false.",
       techStack: ["Python", "pytest", "GitHub Actions", "Jupyter Notebook"],
-      link: "https://github.com/vexilen-01/loop-bench"
+      link: "https://github.com/vexilen-01/loop-bench",
+      oceanUrl: "/onepiece-ocean.mp4"
     },
     {
       id: "p3",
@@ -109,7 +110,8 @@ export const PROFILE_DATA = {
       bounty: 450000000,
       description: "An automated red-teaming and guardrail evaluation suite for local LLMs. Adversarial probes run through an unfiltered baseline and a guarded pipeline to expose prompt injections, system-prompt exfiltration and context drift — with real-time defenses, CI automation and the latency each defense costs.",
       techStack: ["Python", "Streamlit", "Ollama", "Docker", "GitHub Actions"],
-      link: "https://github.com/vexilen-01/llm-guardrail"
+      link: "https://github.com/vexilen-01/llm-guardrail",
+      oceanUrl: "/onepiece-ocean.mp4"
     }
   ] as Project[],
  games: [
