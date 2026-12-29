@@ -110,15 +110,6 @@ export const PROFILE_DATA = {
       description: "An automated red-teaming and guardrail evaluation suite for local LLMs. Adversarial probes run through an unfiltered baseline and a guarded pipeline to expose prompt injections, system-prompt exfiltration and context drift — with real-time defenses, CI automation and the latency each defense costs.",
       techStack: ["Python", "Streamlit", "Ollama", "Docker", "GitHub Actions"],
       link: "https://github.com/vexilen-01/llm-guardrail"
-    },
-    {
-      id: "p4",
-      name: "P3R About Me (Android)",
-      status: "COMPLETED",
-      bounty: 200000000,
-      description: "The native Android version of my earlier Persona 3 Reload–styled profile site, built with Kotlin and Jetpack Compose. Six tabs, a portable music player loaded with five P3R tracks and a looping video background behind the slanted midnight-blue HUD.",
-      techStack: ["Kotlin", "Jetpack Compose", "Android", "Gradle"],
-      link: "https://github.com/vexilen-01/p3r-about-me-android"
     }
   ] as Project[],
  games: [
