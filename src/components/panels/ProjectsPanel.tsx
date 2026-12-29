@@ -30,7 +30,7 @@ export const ProjectsPanel: React.FC = () => {
 
   if (!currentProj) return null;
 
-  const bounty = ((activeProjectIndex + 1) * BOUNTY_BASE).toLocaleString('en-US');
+  const bounty = (currentProj.bounty ?? (activeProjectIndex + 1) * BOUNTY_BASE).toLocaleString('en-US');
   const goPrev = () => setActiveProjectIndex((prev) => (prev - 1 + projects.length) % projects.length);
   const goNext = () => setActiveProjectIndex((prev) => (prev + 1) % projects.length);
 
@@ -148,9 +148,25 @@ export const ProjectsPanel: React.FC = () => {
                 href={currentProj.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                className={[
+                  'border-2 border-ink px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] shadow-ink-sm transition-transform hover:-translate-y-0.5 active:translate-y-0',
+                  currentProj.demoUrl
+                    ? 'bg-paper-light text-ink hover:bg-straw'
+                    : 'bg-crimson text-paper-light hover:bg-crimson-light'
+                ].join(' ')}
+              >
+                {currentProj.demoUrl ? 'SOURCE CODE' : 'VIEW PROJECT'} &#8599;
+              </a>
+            )}
+
+            {currentProj.demoUrl && (
+              <a
+                href={currentProj.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="border-2 border-ink bg-crimson px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-paper-light shadow-ink-sm transition-transform hover:-translate-y-0.5 hover:bg-crimson-light active:translate-y-0"
               >
-                LAUNCH PROJECT &#8599;
+                LIVE SITE &#8599;
               </a>
             )}
           </div>

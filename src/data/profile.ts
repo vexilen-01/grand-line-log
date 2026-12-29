@@ -4,7 +4,12 @@ export interface Project {
   description: string;
   techStack: string[];
   status: 'ACTIVE' | 'IN PROGRESS' | 'COMPLETED' | 'ARCHIVED';
+  /** Wanted-poster bounty in berries. Falls back to a per-position value if omitted. */
+  bounty?: number;
+  /** Repository URL opened from the dossier. */
   link?: string;
+  /** Live demo / deployed site opened from the dossier. */
+  demoUrl?: string;
   /** Walkthrough / demo clip opened from the dossier. */
   videoUrl?: string;
   /** Looping ocean clip shown inside the wanted-poster portrait. */
@@ -79,12 +84,41 @@ export const PROFILE_DATA = {
   projects: [
     {
       id: "p1",
-      name: "One Piece Themed About Me Webpage",
+      name: "Grand Line Log",
       status: "ACTIVE",
-      description: "A One Piece inspired personal interface — manga-ink HUD panels on parchment, an animated Grand Line sea, a wanted-poster project frame and a working Tone Dial sea-shanty player.",
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      bounty: 1500000000,
+      description: "This very site — a One Piece inspired personal interface with manga-ink HUD panels on parchment, an animated Grand Line sea, a wanted-poster frame for every project and a working Tone Dial sea-shanty player.",
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
       link: "https://github.com/vexilen-01/grand-line-log",
+      demoUrl: "https://grand-line-log.vercel.app",
       oceanUrl: "/onepiece-ocean.mp4"
+    },
+    {
+      id: "p2",
+      name: "Loop Bench",
+      status: "ACTIVE",
+      bounty: 500000000,
+      description: "A benchmark for LLM coding-agent loops that measures the gap between the success a loop claims and the correctness its code actually has. Every task ships a thin visible test suite and a stricter held-out suite — across 220 runs, both models claimed success every time, yet 8 claims were false.",
+      techStack: ["Python", "pytest", "GitHub Actions", "Jupyter Notebook"],
+      link: "https://github.com/vexilen-01/loop-bench"
+    },
+    {
+      id: "p3",
+      name: "LLM Guardrail",
+      status: "ACTIVE",
+      bounty: 450000000,
+      description: "An automated red-teaming and guardrail evaluation suite for local LLMs. Adversarial probes run through an unfiltered baseline and a guarded pipeline to expose prompt injections, system-prompt exfiltration and context drift — with real-time defenses, CI automation and the latency each defense costs.",
+      techStack: ["Python", "Streamlit", "Ollama", "Docker", "GitHub Actions"],
+      link: "https://github.com/vexilen-01/llm-guardrail"
+    },
+    {
+      id: "p4",
+      name: "P3R About Me (Android)",
+      status: "COMPLETED",
+      bounty: 200000000,
+      description: "The native Android version of my earlier Persona 3 Reload–styled profile site, built with Kotlin and Jetpack Compose. Six tabs, a portable music player loaded with five P3R tracks and a looping video background behind the slanted midnight-blue HUD.",
+      techStack: ["Kotlin", "Jetpack Compose", "Android", "Gradle"],
+      link: "https://github.com/vexilen-01/p3r-about-me-android"
     }
   ] as Project[],
  games: [
